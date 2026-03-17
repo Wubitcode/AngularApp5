@@ -1,0 +1,97 @@
+/* Container for the book detail view, centers content horizontally */
+.book-detail-container {
+  display: flex;                  /* Use flexbox layout */
+  justify-content: center;        /* Center content horizontally */
+  margin: 30px;                   /* Space around the container */
+}
+
+/* Card that holds the book image and info side by side */
+.book-detail-card {
+  display: flex;                  /* Flexbox layout */
+  flex-direction: row;            /* Arrange children in a row */
+  gap: 30px;                      /* Space between image and info */
+  padding: 20px;                  /* Inner spacing */
+  border-radius: 10px;            /* Rounded corners */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2); /* Subtle shadow for depth */
+  background-color: #F0F8E0;      /* Light green background */
+  border: 2px solid #BEE55C;     /* Light green border */
+  max-width: 700px;               /* Limit card width */
+  width: 100%;                    /* Full width up to max-width */
+}
+
+/* Book cover image inside the card */
+.book-detail-card img {
+  width: 200px;                   /* Set image width */
+  height: 300px;                  /* Set image height */
+  object-fit: cover;              /* Crop image to fill space without distortion */
+  border-radius: 5px;             /* Slightly rounded corners */
+}
+
+/* Container for book text info (title, author, description) */
+.book-detail-info {
+  flex: 1;                        /* Take remaining space in the row */
+}
+
+/* Book title styling */
+.book-detail-info h2 {
+  margin-top: 0;                  /* Remove default top margin */
+  color: #333;                    /* Dark grey color for readability */
+}
+
+/* Book author styling */
+.book-detail-info h4 {
+  margin: 5px 0 15px 0;           /* Top/bottom margin spacing */
+  color: #555;                    /* Medium grey color */
+}
+
+/* Book description styling */
+.book-detail-info .description {
+  font-size: 0.9rem;              /* Slightly smaller font */
+  color: #666;                    /* Grey color for description */
+  line-height: 1.3rem;            /* Line spacing for readability */
+  margin-bottom: 20px;            /* Space after description */
+}
+
+/* "Back to Book List" button styling */
+.back-btn {
+  display: inline-block;          /* Inline block for padding */
+  padding: 6px 12px;              /* Button padding */
+  background-color: #BEE55C;      /* Bee green background */
+  color: #333;                    /* Dark text */
+  border-radius: 5px;             /* Rounded corners */
+  text-decoration: none;          /* Remove underline */
+  transition: background-color 0.2s; /* Smooth hover transition */
+}
+
+/* Hover effect for back button */
+.back-btn:hover {
+  background-color: #6B8E23;      /* Darker green on hover */
+  color: #fff;                    /* White text on hover */
+}
+
+/* Favorite star button styling */
+.favorite-btn {
+  font-size: 1.2rem;              /* Slightly larger font */
+  background: none;               /* Transparent background */
+  border: none;                   /* No border */
+  cursor: pointer;                /* Pointer cursor on hover */
+  margin-bottom: 15px;            /* Space below button */
+  color: #ffb400;                 /* Gold color for star */
+}
+
+/* Responsive adjustments for mobile devices (max-width 600px) */
+@media (max-width: 600px) {
+  .book-detail-card {
+    flex-direction: column;       /* Stack image above text */
+    align-items: center;          /* Center align items */
+  }
+
+  .book-detail-card img {
+    width: 150px;                 /* Smaller image width */
+    height: 220px;                /* Smaller image height */
+  }
+
+  .book-detail-info {
+    text-align: center;           /* Center text under the image */
+  }
+}

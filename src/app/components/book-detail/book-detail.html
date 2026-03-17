@@ -1,0 +1,34 @@
+<!-- Container for the book detail view -->
+<div class="book-detail-container" *ngIf="book()">
+
+  <!-- Card to display book details -->
+  <div class="book-detail-card">
+    
+    <!-- Book cover image -->
+    <img [src]="book()?.image" alt="{{ book()?.title }}">
+    
+    <!-- Container for book information: title, author, description -->
+    <div class="book-detail-info">
+      
+      <!-- Book title -->
+      <h2>{{ book()?.title }}</h2>
+      
+      <!-- Book author -->
+      <h4>by {{ book()?.author }}</h4>
+      
+      <!-- Book description -->
+      <p class="description">{{ book()?.description }}</p>
+      
+      <!-- Back button -->
+      <a routerLink="/books" class="back-btn">← Back to Book List</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Button to toggle favorite status of the book -->
+<!-- Calls the toggleFavorite() method in the component -->
+<!-- Uses isFavorited() helper to safely determine if favorited -->
+<button (click)="toggleFavorite(book()?.id)" class="favorite-btn">
+  {{ isFavorited() ? '★ Favorited' : '☆ Favorite' }}
+</button>

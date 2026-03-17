@@ -1,0 +1,26 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "title": "Learning Angular",
+      "author": "Alex Bampakos",
+      "description": "A practical guide to modern Angular development.",
+      "image": "assets/images/angular.png"
+    },
+    {
+    "id": "2",
+    "title": "JavaScript Essentials",
+    "author": "John Doe",
+    "description": "An introduction to JavaScript programming.",
+    "image": "assets/images/javascript.png"
+  },
+    {
+      "id": "3",
+      "title": "Mastering TypeScript",
+      "author": "Jane Smith",
+      "description": "Learn TypeScript for scalable applications.",
+      "image": "assets/images/typescript.png"
+    }
+  ]
+
+}

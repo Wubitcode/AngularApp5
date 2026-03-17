@@ -1,0 +1,60 @@
+<!-- ============================= -->
+<!-- Main Page Header -->
+<!-- ============================= -->
+<div class="page-header">
+  <h1>Book Browser App</h1>
+  <hr /> <!-- Horizontal line under title -->
+</div>
+
+<!-- ============================= -->
+<!-- Green Banner / Subtitle -->
+<!-- ============================= -->
+<div class="page-banner">
+  <h2>Discover Your Favorite Books</h2>
+</div>
+
+<!-- ============================= -->
+<!-- Add New Book Button -->
+<!-- ============================= -->
+<div class="add-book-container">
+  <!-- Calls addBook() method in the component -->
+  <button (click)="addBook()" class="add-btn">+ Add New Book</button>
+</div>
+
+<!-- ============================= -->
+<!-- Container for all Book Cards -->
+<!-- ============================= -->
+<div class="book-container">
+  <!-- Loop through all books signal -->
+  <div class="book-card" *ngFor="let book of books()">
+
+    <!-- Book cover image -->
+    <!-- [src] binds dynamically to the book's image -->
+    <img [src]="book.image" alt="{{ book.title }}">
+
+    <!-- Book Title -->
+    <h3>{{ book.title }}</h3>
+
+    <!-- Book Author -->
+    <p>by {{ book.author }}</p>
+
+    <!-- Short Description -->
+    <p class="description">{{ book.description }}</p>
+
+    <!-- ============================= -->
+    <!-- View Details Button -->
+    <!-- ============================= -->
+    <a [routerLink]="['/books', book.id]" class="details-btn">View Details</a>
+
+    <!-- ============================= -->
+    <!-- CRUD Buttons: Edit / Delete -->
+    <!-- ============================= -->
+    <div class="crud-buttons">
+      <!-- Calls editBook() with the current book object -->
+      <button (click)="editBook(book)" class="edit-btn">Edit</button>
+
+      <!-- Calls deleteBook() with the current book id -->
+      <button (click)="deleteBook(book.id)" class="delete-btn">Delete</button>
+    </div>
+  </div>
+</div>

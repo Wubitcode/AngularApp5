@@ -8,12 +8,12 @@
       "image": "assets/images/angular.png"
     },
     {
-    "id": "2",
-    "title": "JavaScript Essentials",
-    "author": "John Doe",
-    "description": "An introduction to JavaScript programming.",
-    "image": "assets/images/javascript.png"
-  },
+      "id": "2",
+      "title": "JavaScript Essentials",
+      "author": "John Doe",
+      "description": "An introduction to JavaScript programming.",
+      "image": "assets/images/javascript.png"
+    },
     {
       "id": "3",
       "title": "Mastering TypeScript",
@@ -21,6 +21,12 @@
       "description": "Learn TypeScript for scalable applications.",
       "image": "assets/images/typescript.png"
     }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "password123"
+    }
   ]
-
 }

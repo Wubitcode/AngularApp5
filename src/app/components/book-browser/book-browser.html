@@ -1,0 +1,65 @@
+<!-- Public Book Browser - Displays searchable list of books -->
+
+<div class="public-container">
+
+  <!-- Page header section -->
+  <header class="page-header">
+    <h1>Digital Library</h1>
+
+    <!-- Search bar with two-way data binding -->
+    <div class="search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        placeholder="Search by title or author...">
+    </div>
+  </header>
+
+  <!-- Book grid container -->
+  <div class="book-grid">
+
+    <!-- Angular @for loop (modern control flow) to iterate through filteredBooks -->
+    @for (book of filteredBooks; track book.id) {
+
+      <!-- Individual book card -->
+      <div class="book-card">
+
+        <!-- Book image section -->
+        <div class="book-image">
+          <!-- Display book image or fallback placeholder -->
+          <img 
+            [src]="book.image || 'assets/placeholder-book.png'" 
+            [alt]="book.title">
+        </div>
+
+        <!-- Book details section -->
+        <div class="book-details">
+
+          <!-- Book title -->
+          <h3>{{ book.title }}</h3>
+
+          <!-- Book author -->
+          <p class="author">By {{ book.author }}</p>
+
+          <!-- Short description (first 80 characters using slice pipe) -->
+          <p class="description">
+            {{ book.description | slice:0:80 }}...
+          </p>
+
+          <!-- Button for future feature (e.g., view details page) -->
+          <button class="view-btn">View Details</button>
+
+        </div>
+      </div>
+
+    } @empty {
+
+      <!-- Display message when no books match search -->
+      <div class="no-results">
+        <p>No books found matching "{{ searchTerm }}"</p>
+      </div>
+
+    }
+
+  </div>
+</div>

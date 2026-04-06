@@ -23,5 +23,5 @@ export interface Book {
   // URL or path to the book cover image
   // Optional: the '?' means this property is not required
   // If no image is provided, the card could show a placeholder
-  image?: string;
+  image: string;
 }

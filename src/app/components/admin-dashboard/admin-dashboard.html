@@ -1,0 +1,47 @@
+<!-- Admin Dashboard - Displays list of books and allows CRUD operations -->
+
+<h1>Admin Dashboard - Book List</h1>
+
+<!-- Table to display books -->
+<table border="1" width="100%">
+  
+  <!-- Table header -->
+  <thead>
+    <tr>
+      <th>ID</th>        <!-- Book ID -->
+      <th>Title</th>     <!-- Book Title -->
+      <th>Author</th>    <!-- Book Author -->
+      <th>Actions</th>   <!-- Edit/Delete buttons -->
+    </tr>
+  </thead>
+
+  <!-- Table body -->
+  <tbody>
+
+    <!-- Loop through books array using Angular *ngFor directive -->
+    <tr *ngFor="let book of books">
+
+      <!-- Display book ID -->
+      <td>{{ book.id }}</td>
+
+      <!-- Display book title -->
+      <td>{{ book.title }}</td>
+
+      <!-- Display book author -->
+      <td>{{ book.author }}</td>
+
+      <!-- Action buttons -->
+      <td>
+        <!-- Edit button calls editBook() method -->
+        <button (click)="editBook(book)">Edit</button>
+
+        <!-- Delete button calls deleteBook() method with book ID -->
+        <button (click)="deleteBook(book.id)">Delete</button>
+      </td>
+
+    </tr>
+  </tbody>
+</table>
+
+<!-- Button to add a new book -->
+<button (click)="addBook()">Add New Book</button>

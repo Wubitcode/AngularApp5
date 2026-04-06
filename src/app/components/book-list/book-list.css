@@ -1,96 +1,52 @@
-/* Main title styling */
-.main-title {
-  text-align: center;      /* Center the text */
-  color: #000;             /* Black color */
-  font-size: 2.2rem;       /* Large title */
-  margin: 20px 0;          /* Space from top and banner */
+/* 1. The Parent "Street" where the houses (books) live */
+.book-list-container {
+  display: grid;
+  /* 🟢 This creates 3 equal columns */
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 25px;            /* Space between the cards */
+  padding: 20px;
+  max-width: 1200px;    /* Keeps the grid from getting too wide on big screens */
+  margin: 0 auto;       /* Centers the entire grid */
 }
 
-/* Dark green banner above books */
-.page-banner {
-  background-color: #006400; /* Dark green */
-  padding: 20px 0;
-  text-align: center;
-  margin-bottom: 30px;
-  border-radius: 10px;       /* Slightly rounded banner */
-}
-
-.page-banner h2 {
-  color: #fff;               /* White text for contrast */
-  font-size: 1.5rem;
-  margin: 0;
-}
-
-/* Book cards container */
-.book-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  margin: 0 20px 40px 20px;
-}
-
-/* Individual book card styling */
+/* 2. The Individual Book Card */
 .book-card {
-  width: 200px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
   padding: 15px;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
   text-align: center;
-  transition: transform 0.2s, box-shadow 0.2s;
-  background-color: #F0F8E0; /* Light green card background */
-  border: 2px solid #BEE55C; /* Card border matches theme */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+  
+  /* Helps keep buttons at the bottom if descriptions are different lengths */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .book-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.1);
 }
 
+/* 3. The Book Image */
 .book-card img {
-  width: 120px;
-  height: 160px;
-  object-fit: cover;
-  margin-bottom: 10px;
-  border-radius: 5px;
+  width: 100%;
+  height: 220px;       /* Forces all images to a consistent height */
+  object-fit: contain;  /* Ensures images aren't squished or stretched */
+  margin-bottom: 15px;
+}
+/* When the screen is smaller than 800px (Tablets) */
+@media (max-width: 800px) {
+  .book-list-container {
+    grid-template-columns: repeat(2, 1fr); /* 2 books per row */
+  }
 }
 
-.book-card h3 {
-  font-size: 1.1rem;
-  margin: 5px 0;
-}
-
-.book-card p {
-  font-size: 0.9rem;
-  color: #555;
-}
-
-.book-card .description {
-  font-size: 0.8rem;
-  color: #666;
-  height: 40px;
-  overflow: hidden;
-}
-
-.details-btn {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 5px 10px;
-  background-color: #BEE55C; /* Light bee green button */
-  color: #333;
-  border-radius: 5px;
-  text-decoration: none;
-  font-size: 0.85rem;
-  transition: background-color 0.2s;
-}
-
-.details-btn:hover {
-  background-color: #6B8E23; /* Dark bee green hover */
-  color: #fff;
-}
-
-@media (max-width: 600px) {
-  .book-card {
-    width: 100%;
+/* When the screen is smaller than 500px (Phones) */
+@media (max-width: 500px) {
+  .book-list-container {
+    grid-template-columns: 1fr; /* Back to 1 book per row for easy reading */
   }
 }

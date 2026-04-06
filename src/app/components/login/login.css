@@ -1,0 +1,81 @@
+/* ===== Login Page Container ===== */
+.login-container {
+  display: flex; /* Use flexbox for centering */
+  justify-content: center; /* Center horizontally */
+  align-items: center;     /* Center vertically */
+  height: 100vh;           /* Full viewport height */
+  background-color: #f4f7f6; /* Light, professional grey background */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Clean, modern font */
+}
+
+/* ===== Card that holds the login form ===== */
+.login-card {
+  background: white;           /* White card for contrast */
+  padding: 2.5rem;             /* Space inside the card */
+  border-radius: 12px;         /* Rounded corners */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Soft shadow for depth */
+  width: 100%;                 /* Responsive width */
+  max-width: 400px;             /* Prevent it from getting too wide */
+  text-align: center;           /* Center headings/text */
+}
+
+/* ===== Heading ===== */
+h2 {
+  color: #2c3e50;              /* Dark professional color */
+  margin-bottom: 1.5rem;       /* Space below heading */
+}
+
+/* ===== Input Groups ===== */
+.input-group {
+  text-align: left;             /* Align label & input left */
+  margin-bottom: 1.2rem;       /* Space between fields */
+}
+
+/* ===== Labels ===== */
+label {
+  display: block;               /* Label on its own line */
+  margin-bottom: 0.5rem;       /* Small space below label */
+  font-weight: 600;             /* Slightly bold */
+  color: #34495e;               /* Dark grey color */
+}
+
+/* ===== Inputs ===== */
+input {
+  width: 100%;                  /* Full width of container */
+  padding: 12px;                /* Inner padding for comfort */
+  border: 1px solid #dcdde1;   /* Light grey border */
+  border-radius: 6px;           /* Rounded corners */
+  box-sizing: border-box;       /* Includes padding in width calculation */
+}
+
+/* ===== Buttons ===== */
+button {
+  width: 100%;                  /* Full width button */
+  padding: 12px;                /* Comfortable click area */
+  background-color: #3498db;    /* Bright blue */
+  color: white;                 /* Text color white */
+  border: none;                 /* Remove default border */
+  border-radius: 6px;           /* Rounded corners */
+  font-size: 1rem;              /* Standard readable font size */
+  cursor: pointer;              /* Pointer on hover */
+  transition: background 0.3s;  /* Smooth hover effect */
+}
+
+button:hover {
+  background-color: #2980b9;    /* Darker blue on hover */
+}
+
+/* ===== Error Messages ===== */
+.error-message {
+  background-color: #fadbd8;    /* Light red/pink background */
+  color: #c0392b;               /* Dark red text */
+  padding: 10px;                /* Padding inside box */
+  border-radius: 6px;           /* Rounded corners */
+  margin-bottom: 1rem;          /* Space below message */
+}
+
+/* ===== Footer Text ===== */
+.footer-text {
+  margin-top: 1.5rem;           /* Space above footer */
+  font-size: 0.9rem;            /* Smaller font */
+}

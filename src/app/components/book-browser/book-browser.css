@@ -1,0 +1,198 @@
+/* =========================================
+   📦 MAIN CONTAINER
+   - Centers the layout horizontally
+   - Limits width for better readability
+   - Adds responsive padding for smaller screens
+========================================= */
+.public-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* =========================================
+   🧾 PAGE HEADER
+   - Centers title and header content
+   - Adds spacing below for visual separation
+========================================= */
+.page-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Main heading styling */
+.page-header h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* =========================================
+   🔍 SEARCH BAR
+   - Centers input field horizontally
+   - Provides clean and modern UI styling
+========================================= */
+.search-bar {
+  display: flex;
+  justify-content: center;
+}
+
+/* Search input field */
+.search-bar input {
+  width: 100%;
+  max-width: 600px;
+  padding: 14px 22px;
+
+  border-radius: 30px; /* Rounded modern look */
+  border: 1px solid #ddd;
+  font-size: 1rem;
+
+  outline: none; /* Removes default browser outline */
+  transition: all 0.3s ease; /* Smooth interaction */
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Focus state for accessibility and better UX */
+.search-bar input:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52,152,219,0.2);
+}
+
+/* =========================================
+   📚 BOOK GRID LAYOUT
+   - Responsive grid using auto-fit
+   - Ensures flexible number of columns
+   - Maintains minimum card width
+========================================= */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px; /* Space between cards */
+}
+
+/* =========================================
+   📖 BOOK CARD
+   - Card-based UI with elevation (shadow)
+   - Smooth hover animation for interactivity
+========================================= */
+.book-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden; /* Prevents content overflow */
+
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect: lifts card slightly */
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+}
+
+/* =========================================
+   🖼️ BOOK IMAGE
+   - Maintains consistent image size
+   - 'contain' prevents cropping
+   - Background fills empty space if needed
+========================================= */
+.book-image img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain; /* Ensures full image is visible */
+  background-color: #f5f5f5;
+}
+
+/* =========================================
+   📝 BOOK DETAILS
+   - Contains title, author, and description
+   - Provides spacing inside the card
+========================================= */
+.book-details {
+  padding: 18px;
+}
+
+/* Book title styling */
+.book-details h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Author styling (highlighted for emphasis) */
+.author {
+  color: #3498db;
+  font-weight: 600;
+  margin: 6px 0;
+}
+
+/* =========================================
+   📄 DESCRIPTION TEXT
+   - Uses multi-line truncation (3 lines)
+   - Combines standard + WebKit properties
+   - Ensures cross-browser compatibility
+========================================= */
+.description {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.5;
+
+  display: -webkit-box;
+
+  /* Standard property (future support) */
+  line-clamp: 3;
+
+  /* WebKit-based implementation (current support) */
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   🔘 BUTTON STYLING
+   - Full-width button for better mobile UX
+   - Includes hover and active states
+========================================= */
+.view-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #2c3e50;
+  color: white;
+
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* Hover state: darker background + lift effect */
+.view-btn:hover {
+  background: #1a252f;
+  transform: translateY(-2px);
+}
+
+/* Active state: slight press effect */
+.view-btn:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   📱 RESPONSIVE DESIGN
+   - Adjusts typography and image size
+   - Improves layout on smaller screens
+========================================= */
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .book-image img {
+    height: 180px;
+  }
+}

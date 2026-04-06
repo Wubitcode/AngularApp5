@@ -1,24 +1,45 @@
-// Import the Routes type from Angular Router
-// Routes is an array of route definitions for navigation
-import { Routes } from '@angular/router';
+// Angular Routing Configuration
+// This file defines all the routes for the Angular application and protects certain routes with guards.
 
-// Import the components to be used in routing
-import { BookListComponent } from './components/book-list/book-list';
-import { BookDetailComponent } from './components/book-detail/book-detail';
+import { Routes } from '@angular/router'; // Core Angular routing type
+import { LoginComponent } from './components/login/login'; // Login page component
+import { RegisterComponent } from './components/register/register'; // User registration page
+import { BookBrowserComponent } from './components/book-browser/book-browser'; // Public book listing
+import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard'; // Admin-only dashboard
+import { BookDetailComponent } from './components/book-detail/book-detail'; // Book details view for individual books
+import { AuthGuard } from './auth-guard'; // Guard to protect authenticated routes
+import { AdminGuard } from './guards/admin-guard'; // Guard to protect admin-only routes
 
-/*
-  Define the application's routes
-  Each route maps a URL path to a component
-*/
 export const routes: Routes = [
-  // Route to display the list of all books
-  { path: 'books', component: BookListComponent },
+  // Default route redirects to login page
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
 
-  // Route to display details of a single book
-  // ':id' is a route parameter that will be available in BookDetailComponent
-  { path: 'books/:id', component: BookDetailComponent },
+  // Public authentication routes
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
 
-  // Default route
-  // Redirect the empty path '' to 'books' (the book list) when the app loads
-  { path: '', redirectTo: 'books', pathMatch: 'full' }
+  // Protected Book Browser route, requires login
+  { 
+    path: 'books', 
+    component: BookBrowserComponent, 
+    canActivate: [AuthGuard] // Only logged-in users can access
+  },
+
+  // Dynamic route for viewing individual book details
+  { 
+    path: 'books/:id', 
+    component: BookDetailComponent, 
+    canActivate: [AuthGuard] // Requires login
+  },
+
+  // Admin-only route for dashboard
+  { 
+    path: 'admin-dashboard', 
+    component: AdminDashboardComponent, 
+    canActivate: [AdminGuard], // Only admins can access
+    data: { role: 'admin' } // Optional metadata for the route
+  },
+
+  // Catch-all route redirects to login if no match found
+  { path: '**', redirectTo: '/login' }
 ];

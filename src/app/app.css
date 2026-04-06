@@ -1,0 +1,99 @@
+/* --- Global Styles --- */
+.page-container {
+  min-height: 80vh; /* Ensures main content takes most of the viewport height */
+  background-color: #f7faf2; /* Very light green tint for the whole app for a calm background */
+  padding: 20px; /* Inner spacing around content */
+}
+
+/* --- Header Styling --- */
+.main-header {
+  background-color: #006400; /* Dark Green header for strong branding */
+  display: flex; /* Flexbox for horizontal layout */
+  justify-content: space-between; /* Space between logo and nav menu */
+  align-items: center; /* Vertically center items */
+  padding: 10px 6%; /* Vertical and horizontal padding */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2); /* Subtle shadow for depth */
+}
+
+.logo-wrap { 
+  display: flex; 
+  align-items: center; 
+  gap: 15px; /* Space between logo and text */ 
+}
+.app-logo { 
+  height: 45px; 
+  width: auto; /* Maintain aspect ratio */ 
+}
+.brand-text { 
+  color: white; 
+  margin: 0; 
+  font-size: 1.6rem; 
+  font-weight: 800; 
+}
+.brand-text span { 
+  color: #BEE55C; /* Accent color for part of brand text */ 
+}
+
+/* --- Navigation --- */
+.nav-menu { 
+  display: flex; 
+  align-items: center; 
+  gap: 20px; /* Space between nav links */ 
+}
+.nav-menu a { 
+  color: #e0e0e0; 
+  text-decoration: none; 
+  font-weight: 500; 
+  transition: 0.3s; /* Smooth hover effect */ 
+}
+.nav-menu a:hover, .active-link { 
+  color: #BEE55C; /* Highlight active or hovered link */ 
+}
+
+.logout-pill {
+  background-color: #BEE55C; /* Bee Green button */
+  color: #004d00; /* Dark green text for contrast */
+  border: none; 
+  padding: 6px 18px; 
+  border-radius: 20px; /* Rounded pill shape */ 
+  font-weight: bold; 
+  cursor: pointer; 
+  transition: 0.3s; /* Smooth hover transform */
+}
+.logout-pill:hover { 
+  background: #d4f08c; /* Lighter green on hover */ 
+  transform: translateY(-2px); /* Subtle lift effect */ 
+}
+
+/* --- Footer Styling --- */
+.main-footer {
+  background-color: #1a1a1a; /* Dark footer for contrast */
+  color: #999; /* Light gray text */
+  padding: 40px 6%; /* Inner spacing */
+  border-top: 4px solid #BEE55C; /* Top accent line matching brand */ 
+}
+
+.footer-grid { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; /* Horizontal layout for footer content */ 
+}
+.footer-logo { 
+  height: 30px; 
+  opacity: 0.5; /* Dim the mini logo */ 
+  margin-bottom: 10px; 
+}
+.system-status { 
+  color: #28a745; /* Green to indicate online status */ 
+  font-size: 0.8rem; 
+  display: flex; 
+  align-items: center; 
+  gap: 5px; /* Space between dot and text */ 
+}
+.status-dot { 
+  width: 8px; 
+  height: 8px; 
+  background: #28a745; /* Matching green dot */ 
+  border-radius: 50%; 
+  display: inline-block; 
+}

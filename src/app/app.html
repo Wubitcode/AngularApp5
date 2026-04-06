@@ -1,1 +1,43 @@
-<router-outlet></router-outlet> <!-- BookList or BookDetail will appear here -->
+<!-- Main Application Header -->
+<header class="main-header">
+  <!-- Logo and Brand Name -->
+  <div class="logo-wrap">
+    <img src="assets/images/bookbrowselogo.png" alt="Logo" class="app-logo"> <!-- App logo -->
+    <h1 class="brand-text">Book<span>Browser</span></h1> <!-- Brand title with emphasis on 'Browser' -->
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="nav-menu">
+    <!-- Link to the main book browser page; highlights when active -->
+    <a routerLink="/books" routerLinkActive="active-link">Bookshelf</a>
+    
+    <!-- Conditional Logout Button: Only visible if user is logged in -->
+    @if (isLoggedIn()) {
+      <button class="logout-pill" (click)='onLogout()'>Sign Out</button> <!-- Clears session and navigates to login -->
+    }
+  </nav>
+</header>
+
+<!-- Main Content Area -->
+<main class="page-container">
+  <router-outlet></router-outlet> <!-- Angular placeholder for routed components -->
+</main>
+
+<!-- Footer Section -->
+<footer class="main-footer">
+  <div class="footer-grid">
+    <!-- Footer Branding -->
+    <div class="footer-identity">
+      <img src="assets/images/bookbrowselogo.png" alt="Mini Logo" class="footer-logo"> <!-- Small version of logo -->
+      <p>Secure Library Management System</p> <!-- System description -->
+    </div>
+    
+    <!-- Footer Metadata -->
+    <div class="footer-meta">
+      <p>&copy; 2026 Book Browser | Assignment 5</p> <!-- Copyright -->
+      <div class="system-status">
+        <span class="status-dot"></span> Database Online <!-- Simple status indicator -->
+      </div>
+    </div>
+  </div>
+</footer>

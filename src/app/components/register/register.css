@@ -1,0 +1,105 @@
+/* Warm paper-like background */
+.register-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 85vh;
+  padding: 20px;
+  background-color: #fdf5e6; /* Old Lace / Soft Paper color */
+}
+
+.register-card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 8px;
+  /* Soft brown shadow instead of harsh black */
+  box-shadow: 0 10px 30px rgba(93, 64, 55, 0.15); 
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  border-top: 5px solid #5d4037; /* Dark Brown "Book Spine" accent */
+}
+
+.register-header h2 {
+  color: #5d4037; /* Deep Brown */
+  font-family: 'Georgia', serif; /* Serif fonts feel more like books */
+  margin-bottom: 8px;
+}
+
+.register-header p {
+  color: #8d6e63; /* Light Brown */
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+label {
+  color: #3e2723;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid #d7ccc8; /* Soft tan border */
+  border-radius: 4px;
+  background-color: #fafafa;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+input:focus {
+  outline: none;
+  border-color: #8d6e63;
+  background-color: #fff;
+  box-shadow: 0 0 5px rgba(141, 110, 99, 0.2);
+}
+
+.error-msg {
+  color: #a52a2a; /* Deep Red-Brown for errors */
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Friendly Brown Button */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #6d4c41; /* Coffee/Leather Brown */
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 10px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: #5d4037;
+}
+
+.submit-btn:disabled {
+  background-color: #d7ccc8; /* Light tan for disabled state */
+  cursor: not-allowed;
+}
+
+.register-footer {
+  margin-top: 25px;
+  border-top: 1px solid #efebe9;
+  padding-top: 20px;
+}
+
+.register-footer a {
+  color: #8d6e63;
+  text-decoration: none;
+  font-weight: bold;
+}

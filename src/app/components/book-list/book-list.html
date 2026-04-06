@@ -1,60 +1,94 @@
-<!-- ============================= -->
-<!-- Main Page Header -->
-<!-- ============================= -->
-<div class="page-header">
-  <h1>Book Browser App</h1>
-  <hr /> <!-- Horizontal line under title -->
-</div>
+<!-- Book List Component
+     Displays a collection of books with conditional UI based on user role -->
 
-<!-- ============================= -->
-<!-- Green Banner / Subtitle -->
-<!-- ============================= -->
-<div class="page-banner">
-  <h2>Discover Your Favorite Books</h2>
-</div>
+<div class="book-list-container">
 
-<!-- ============================= -->
-<!-- Add New Book Button -->
-<!-- ============================= -->
-<div class="add-book-container">
-  <!-- Calls addBook() method in the component -->
-  <button (click)="addBook()" class="add-btn">+ Add New Book</button>
-</div>
+  <!-- Angular @for loop (signal-based)
+       Iterates over books() and tracks by unique book.id for performance -->
+  @for (book of books(); track book.id) {
 
-<!-- ============================= -->
-<!-- Container for all Book Cards -->
-<!-- ============================= -->
-<div class="book-container">
-  <!-- Loop through all books signal -->
-  <div class="book-card" *ngFor="let book of books()">
+    <!-- Individual book card -->
+    <article class="book-card">
+      
+      <!-- Image container -->
+      <div class="image-container">
 
-    <!-- Book cover image -->
-    <!-- [src] binds dynamically to the book's image -->
-    <img [src]="book.image" alt="{{ book.title }}">
+        <!-- If book has an image -->
+        @if (book.image) {
 
-    <!-- Book Title -->
-    <h3>{{ book.title }}</h3>
+          <!-- Display book image with fallback on load error -->
+          <img 
+            [src]="book.image" 
+            (error)="book.image = 'assets/images/bookbrowselogo.png'"
+            [alt]="book.title">
 
-    <!-- Book Author -->
-    <p>by {{ book.author }}</p>
+        } @else {
 
-    <!-- Short Description -->
-    <p class="description">{{ book.description }}</p>
+          <!-- Placeholder UI when no image is available
+               Displays first letter of book title -->
+          <div class="book-placeholder" aria-hidden="true">
+            <span>{{ book.title | slice:0:1 }}</span>
+          </div>
 
-    <!-- ============================= -->
-    <!-- View Details Button -->
-    <!-- ============================= -->
-    <a [routerLink]="['/books', book.id]" class="details-btn">View Details</a>
+        }
+      </div>
 
-    <!-- ============================= -->
-    <!-- CRUD Buttons: Edit / Delete -->
-    <!-- ============================= -->
-    <div class="crud-buttons">
-      <!-- Calls editBook() with the current book object -->
-      <button (click)="editBook(book)" class="edit-btn">Edit</button>
+      <!-- Book content section -->
+      <div class="book-content">
 
-      <!-- Calls deleteBook() with the current book id -->
-      <button (click)="deleteBook(book.id)" class="delete-btn">Delete</button>
+        <!-- Header with title and author -->
+        <header>
+          <h3>{{ book.title }}</h3>
+          <p class="author">by {{ book.author }}</p>
+        </header>
+
+        <!-- Book description -->
+        <p class="description">{{ book.description }}</p>
+        
+        <!-- Footer action area -->
+        <footer class="action-area">
+
+          <!-- Navigation to book detail page -->
+          <a 
+            [routerLink]="['/book-details', book.id]" 
+            class="details-btn">
+            View Details
+          </a>
+
+          <!-- Conditional rendering based on user role -->
+          @if (userRole() === 'admin') {
+
+            <!-- Admin-only CRUD actions -->
+            <div class="crud-buttons">
+
+              <!-- Edit button triggers editBook() -->
+              <button 
+                (click)="editBook(book)" 
+                class="edit-btn">
+                Edit
+              </button>
+
+              <!-- Delete button triggers deleteBook() -->
+              <button 
+                (click)="deleteBook(book.id)" 
+                class="delete-btn">
+                Delete
+              </button>
+
+            </div>
+          }
+        </footer>
+      </div>
+
+    </article>
+
+  } @empty {
+
+    <!-- Empty state when no books are available -->
+    <div class="empty-state">
+      <p>Your library is empty. Time to add some stories!</p>
     </div>
-  </div>
+
+  }
+
 </div>

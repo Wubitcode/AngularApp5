@@ -67,6 +67,8 @@
 .back-btn:hover {
   background-color: #6B8E23;      /* Darker green on hover */
   color: #fff;                    /* White text on hover */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2); /* Adds a little "lift" */
+  transform: translateY(-1px); /* Moves it up slightly */
 }
 
 /* Favorite star button styling */

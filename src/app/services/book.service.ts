@@ -1,67 +1,75 @@
-// src/app/services/book.service.ts
-
-// Importing the Injectable decorator from Angular
-// This allows Angular to inject this service wherever it is needed
+// Import Angular dependency injection system
 import { Injectable } from '@angular/core';
 
-// Importing HttpClient to make HTTP requests (GET, POST, PUT, DELETE, etc.)
+// Import HttpClient to communicate with backend API (PHP)
 import { HttpClient } from '@angular/common/http';
 
-// Importing Observable from RxJS for handling asynchronous data streams
+// Import Observable for handling async HTTP responses
 import { Observable } from 'rxjs';
 
-// Importing the Book interface/model that defines the shape of a book object
+// Import Book model (type safety)
 import { Book } from '../models/book';
 
-/*
-  @Injectable decorator marks this class as a service that can be injected
-  'providedIn: root' means Angular will create a single instance (singleton)
-  of this service that is available throughout the entire app
-*/
-@Injectable({ providedIn: 'root' })
+// Import environment configuration (API base URL)
+import { environment } from '../../environments/environment';
+
+// Make this service available globally (singleton)
+@Injectable({
+  providedIn: 'root'
+})
 export class BookService {
 
-  // URL of the backend API (JSON Server)
-  // This is where all books are stored
-  private apiUrl = 'http://localhost:3000/books';
+  // 🌐 Base API URL (e.g., http://localhost/book_browser_api)
+  private apiUrl = environment.apiUrl;
 
-  /*
-    Angular automatically injects HttpClient into the constructor
-    so we can use it to make HTTP requests
-  */
+  // Inject HttpClient to perform HTTP requests
   constructor(private http: HttpClient) {}
 
-  /*
-    Method to get all books from the backend
-    Returns an Observable of type Book array
-    Components can subscribe to this observable to get the data
-  */
+  /**
+   * 📖 READ: Fetch all books
+   * Used by: BookListComponent
+   * Endpoint: GET /get_books.php
+   */
   getBooks(): Observable<Book[]> {
-    // HTTP GET request to fetch all books
-    return this.http.get<Book[]>(this.apiUrl);
+    return this.http.get<Book[]>(`${this.apiUrl}/get_books.php`);
   }
 
-  /*
-    Method to get a single book by its id
-    Accepts the book's id as a parameter
-    Returns an Observable of type Book
-  */
-  getBookById(id: number): Observable<Book> {
-    // HTTP GET request to fetch a specific book by appending id to the API URL
-    return this.http.get<Book>(`${this.apiUrl}/${id}`);
-  }
-  /** CREATE: Add a new book */
-  addBook(book: Book): Observable<Book> {
-    return this.http.post<Book>(this.apiUrl, book);
+  /**
+   * 📖 READ: Fetch a single book by ID
+   * Used by: BookDetailComponent
+   * Endpoint: GET /get_book_details.php?id=ID
+   * 💡 Accepts string | number (route params are strings)
+   */
+  getBookById(id: string | number): Observable<Book> {
+    return this.http.get<Book>(`${this.apiUrl}/get_book_details.php?id=${id}`);
   }
 
-  /** UPDATE: Update an existing book by ID */
-  updateBook(book: Book): Observable<Book> {
-    return this.http.put<Book>(`${this.apiUrl}/${book.id}`, book);
+  /**
+   * ➕ CREATE: Add a new book
+   * Used by: Admin panel
+   * Endpoint: POST /add_book.php
+   * 💡 Uses 'any' because new book has no ID yet
+   */
+  addBook(book: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/add_book.php`, book);
   }
 
-  /** DELETE: Remove a book by ID */
-  deleteBook(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  /**
+   * ✏️ UPDATE: Modify an existing book
+   * Used by: Admin panel (Edit feature)
+   * Endpoint: POST /update_book.php
+   */
+  updateBook(book: Book): Observable<any> {
+    return this.http.post(`${this.apiUrl}/update_book.php`, book);
+  }
+
+  /**
+   * ❌ DELETE: Remove a book by ID
+   * Used by: Admin panel (Delete feature)
+   * Endpoint: POST /delete_book.php
+   * 💡 Sends ID as JSON body for PHP (php://input)
+   */
+  deleteBook(id: number): Observable<any> {
+    return this.http.post(`${this.apiUrl}/delete_book.php`, { id: id });
   }
 }

@@ -1,0 +1,49 @@
+<div class="register-wrapper">
+  <div class="register-card">
+    <header class="register-header">
+      <h2>Join Book Browser</h2>
+      <p>Create your secure library account to start your journey.</p>
+    </header>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      
+      <div class="form-group">
+        <label for="username">Library Username</label>
+        <input id="username" type="text" formControlName="username" placeholder="e.g. Reader123">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" formControlName="email" placeholder="name@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Security Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="••••••••">
+        @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+          <small class="error-msg">Min 8 characters required for security.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="role">Account Role</label>
+        <select id="role" formControlName="role">
+          <option value="user">Standard Member</option>
+          <option value="admin">Library Administrator</option>
+        </select>
+      </div>
+
+      <button type="submit" [disabled]="registerForm.invalid || loading" class="submit-btn">
+        {{ loading ? 'Creating Account...' : 'Register as Member' }}
+      </button>
+
+      @if (errorMessage) {
+        <div class="server-error">{{ errorMessage }}</div>
+      }
+    </form>
+
+    <footer class="register-footer">
+      <p>Already a member? <a routerLink="/login">Sign In</a></p>
+    </footer>
+  </div>
+</div>
